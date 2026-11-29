@@ -2,47 +2,101 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#020705" />
-    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0E1116" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Personal Cash Flow" />
-    <meta name="description" content="Track wallets, income, expenses, budgets, monthly goals, assets and debts — offline." />
+    <meta name="apple-mobile-web-app-title" content="Second Mind" />
+    <meta name="description" content="Track daily habits, tasks, and score points every day." />
     <link rel="manifest" href="./manifest.json" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./icon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Personal Cash Flow</title>
+    <title>Second Mind</title>
+    <style>
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: #0e1116;
+        color: #f4f1ea;
+        font-family: Outfit, system-ui, sans-serif;
+      }
+      #app:empty::before {
+        content: "Loading Second Mind...";
+        display: block;
+        padding: 48px 20px;
+        text-align: center;
+        color: #8b95a8;
+      }
+      #boot-error {
+        display: none;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 48px 20px;
+        text-align: center;
+        color: #f4f1ea;
+      }
+      #boot-error p { color: #8b95a8; font-size: 14px; line-height: 1.5; }
+      #boot-error-detail {
+        margin-top: 12px;
+        font-size: 12px;
+        word-break: break-all;
+        color: #ff6b7a;
+      }
+      #boot-error button {
+        margin-top: 16px;
+        background: #f4b942;
+        color: #1a1404;
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-weight: 700;
+      }
+    </style>
+    <script>
+      // If the module bundle fails (e.g. stale cache or wrong base path on
+      // GitHub Pages), #app stays empty forever. Show a real error instead.
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          var app = document.getElementById('app')
+          var err = document.getElementById('boot-error')
+          if (app && !app.hasChildNodes() && err) {
+            err.style.display = 'block'
+            var detail = document.getElementById('boot-error-detail')
+            var reason = app.getAttribute('data-boot-failed')
+            if (detail && reason) detail.textContent = 'Details: ' + reason
+          }
+        }, 6000)
+      })
+      window.addEventListener('error', function (e) {
+        var app = document.getElementById('app')
+        if (app && !app.hasChildNodes()) {
+          var info = (e && e.message) || 'load error'
+          if (e && e.target && e.target.src) info += ' :: ' + e.target.src
+          app.setAttribute('data-boot-failed', String(info))
+        }
+      }, true)
+    </script>
+    <script type="module" crossorigin src="./assets/index-D7PJYjv8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPVNe5Kq.css">
   </head>
   <body>
     <div id="app"></div>
-    <!-- The toast lives outside #app on purpose: render() rebuilds #app on every
-         action, so a toast inside it was destroyed the moment it appeared
-         (any toast followed by render() never showed at all). -->
-    <div class="toast" id="toast"></div>
-    <div id="boot-error" hidden>
-      <h2>Could not load Personal Cash Flow</h2>
-      <p>The app files failed to load. Try reloading, or serve the folder over http.</p>
+    <div id="boot-error">
+      <h2 style="font-size:20px;margin:0 0 8px">Could not load Second Mind</h2>
+      <p>The app files failed to load (Error A: startup script did not run). This is usually a stale cached copy — go online, open Settings → Check for updates to auto-update. If that is unreachable, remove the home-screen app, clear site data for this site, then reinstall from the browser.</p>
+      <p id="boot-error-detail"></p>
       <button type="button" onclick="window.location.reload()">Reload</button>
     </div>
-    <noscript><p style="text-align:center">Personal Cash Flow needs JavaScript enabled.</p></noscript>
-    <script type="module" src="./app.js"></script>
-    <script>
-      // Boot watchdog: if the app module never renders (it failed to load or
-      // crashed on start), reveal the recovery panel instead of a blank screen.
-      window.setTimeout(function () {
-        var shell = document.getElementById('app')
-        var panel = document.getElementById('boot-error')
-        if (panel && shell && !shell.hasChildNodes()) panel.hidden = false
-      }, 6000)
-    </script>
+    <noscript><p style="text-align:center;color:#8b95a8">Second Mind needs JavaScript enabled.</p></noscript>
   </body>
 </html>
