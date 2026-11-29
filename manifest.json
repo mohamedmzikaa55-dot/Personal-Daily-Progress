@@ -1,13 +1,13 @@
 {
-  "name": "Second Mind",
-  "short_name": "Second Mind",
-  "description": "Record daily habits and tasks, then score points for each day.",
+  "name": "Personal Cash Flow",
+  "short_name": "Cash Flow",
+  "description": "Track wallets, income, expenses, budgets, assets and debts - fully offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
   "display": "standalone",
-  "background_color": "#0E1116",
-  "theme_color": "#0E1116",
+  "background_color": "#020705",
+  "theme_color": "#020705",
   "orientation": "portrait",
   "icons": [
     {
