@@ -2,14 +2,14 @@
 // VERSION is replaced at build time (vite.config.js) with a unique build id,
 // e.g. 'daily-report-2026-09-28T...'. A new byte-different sw.js makes the
 // browser install the new worker automatically — no reinstall needed.
-const VERSION = 'daily-report-2026-12-18T09-13-25-mxsrthe7'
+const VERSION = 'daily-report-2026-12-18T09-38-26-mxsspnzj'
 const CACHE = VERSION.indexOf('__APP_') === 0 ? 'daily-report-v1' : VERSION
 // Hashed vite assets are injected at build time (vite.config.js) so the whole
 // app shell — JS + CSS — is cached on install. Without this, the bundle is
 // only cached at runtime, which requires a page load that happens while the
 // SW already controls the page; first visits (or a suppressed
 // post-install reload) would leave nothing to serve offline.
-const ASSETS_RAW = '["./assets/index-Du1OuzV-.js","./assets/index-DzM5QmUR.css"]'
+const ASSETS_RAW = '["./assets/index-C7nU0zo0.css","./assets/index-CX9g_BW9.js"]'
 let PRECACHE_ASSETS = []
 try {
   PRECACHE_ASSETS = ASSETS_RAW.indexOf('__PRECACHE_') === 0 ? [] : JSON.parse(ASSETS_RAW)
